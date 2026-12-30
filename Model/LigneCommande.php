@@ -21,35 +21,30 @@ class LigneCommande
         return $stm->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function recupererMontantBenefice()
-{
-    $req = "SELECT 
-                lc.*,
-                total.montant_total,
-                total.benefice
-            FROM ligne_commande lc
-            INNER JOIN (
-                SELECT
-                    id_commande,
-                    SUM(prix_vente * quantite) AS montant_total,
-                    SUM((prix_vente - prix_achat) * quantite) AS benefice
-                FROM ligne_commande
-                GROUP BY id_commande
-            ) total ON lc.id_commande = total.id_commande";
 
-    $stm = $this->pdo->query($req);
 
-    return $stm->fetchAll(PDO::FETCH_ASSOC);
-}
-
-    public function ajouterLigneCommande($idCommande, $nom, $prixAchat, $prixVente, $quantite, $commentaire)
+    public function ajouterLigneCom($idCommande, $nom, $prixAchat, $prixVente, $quantite, $commentaire)
     {
+        $prix_total = $prixAchat * $quantite;
+
+        $benefice = ($prixVente - $prixAchat) * $quantite;
+
         $req = "INSERT INTO ligne_commande
-            (id_commande, nom_produit, prix_achat, prix_vente, quantite, commentaire)
-            VALUES (?, ?, ?, ?, ?, ?)";
+            (id_commande, nom_produit, prix_achat, prix_vente, quantite,prix_total,benefice,commentaire)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stm = $this->pdo->prepare($req);
 
-        $stm->execute([$idCommande,$nom,$prixAchat,$prixVente,$quantite,$commentaire]);
+        $stm->execute([$idCommande, $nom, $prixAchat, $prixVente, $quantite, $prix_total, $benefice, $commentaire]);
+    }
+
+
+    public function infosCommandes()
+    {
+        $req = "SELECT id_commande,COUNT(*) AS nombre,SUM(prix_total) AS montant_total,SUM(benefice) AS benefice_total FROM ligne_commande
+        GROUP BY id_commande";
+
+        $stm = $this->pdo->query($req);
+        return $stm->fetchAll(PDO::FETCH_ASSOC);
     }
 }

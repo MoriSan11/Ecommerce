@@ -15,12 +15,14 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
     switch($action){
         case "ajouterCommande":
             $commandeController->ajouter();
-            
-            
             break;
 
         case "formAjouter":
             $commandeController->afficherFormAjouter();
+            break;
+
+        case "ajouterLigneCom":
+            $lignecommandeController->ajouterLigneCom();
             break;
 
         default:

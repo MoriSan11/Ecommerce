@@ -39,12 +39,23 @@
         <button>Ajouter Commande</button>
     </form>
 
-    
+    <!-- transformer les resultats de $nombreProduits en tableau associatif -->
+    <?php
+
+    $infos = [];
+
+    foreach ($infoCommande as $inf) {
+        $infos[$inf['id_commande']] = $inf;
+    }
+    ?>
+
+
+
 
 
     <h1>Gestion des Lignes de Commande</h1>
     <?php if (!empty($lignescommandes)): ?>
-        <table>
+        <table border="2">
             <thead>
                 <tr>
                     <th>ID COMMANDE</th>
@@ -59,40 +70,46 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($lignescommandes as $lc): ?>
+                <?php
+                $idPrecedent = null; {
+                    foreach ($lignescommandes as $lc):
+                ?>
+                        <tr>
 
-                    <?php
-                    $montant = 0;
-                    $benefice = 0;
+                            <?php if ($idPrecedent != $lc['id_commande']): ?>
+                                <td rowspan="<?= $infos[$lc['id_commande']]['nombre'] ?>">
+                                    <?= $lc['id_commande'] ?>
+                                </td>
+                            <?php endif; ?>
 
-                    foreach ($values as $v) {
-                        if ($v['id_commande'] == $lc['id_commande']) {
-                            $montant = $v['montant_total'];
-                            $benefice = $v['benefice'];
-                            break;
-                        }
-                    }
-                    ?>
+                            <td><?= $lc['nom_produit'] ?></td>
+                            <td><?= $lc['prix_achat'] ?></td>
+                            <td><?= $lc['prix_vente'] ?></td>
+                            <td><?= $lc['quantite'] ?></td>
 
-                    <tr>
-                        <td><?= $lc['id_commande'] ?></td>
-                        <td><?= $lc['nom_produit'] ?></td>
-                        <td><?= $lc['prix_achat'] ?></td>
-                        <td><?= $lc['prix_vente'] ?></td>
-                        <td><?= $lc['quantite'] ?></td>
-                        <td><?= $montant ?></td>
-                        <td><?= $benefice ?></td>
-                        <td><?= $lc['commentaire'] ?></td>
-                    </tr>
+                            <?php if ($idPrecedent != $lc['id_commande']): ?>
+                                <td rowspan="<?= $infos[$lc['id_commande']]['nombre'] ?>">
+                                    <?= $infos[$lc['id_commande']]['montant_total'] ?>
+                                </td>
+                                <td rowspan="<?= $infos[$lc['id_commande']]['nombre'] ?>">
+                                    <?= $infos[$lc['id_commande']]['benefice_total'] ?>
+                                </td>
 
-                <?php endforeach; ?>
+                                <?php $idPrecedent = $lc['id_commande']; ?>
+                            <?php endif; ?>
+
+                            <td><?= $lc['commentaire'] ?></td>
+                        </tr>
+                <?php endforeach;
+                } ?>
+
             </tbody>
         </table>
     <?php else : ?>
         <p>Aucune Commande disponible</p>
     <?php endif ?>
 
-    
+
 
 
 </body>
