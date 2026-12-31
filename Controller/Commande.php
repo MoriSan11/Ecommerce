@@ -17,14 +17,4 @@ class CommandeController
         require_once __DIR__ . '/../View/ajouterCommande.php';
     }
 
-    public function ajouter()
-    {
-        $id=$this->commande->ajouterCommande();
-
-        require_once __DIR__ . '/../View/ajouterCommande.php';
-
-        
-        
-        
-    }
 }

@@ -34,10 +34,7 @@
         </ul>
     </nav>
 
-    <form method="post" action="index.php">
-        <input type="hidden" name="action" value="ajouterCommande">
-        <button>Ajouter Commande</button>
-    </form>
+    <a href="index.php?page=formAjouter">Ajouter Commande</a>
 
     <!-- transformer les resultats de $nombreProduits en tableau associatif -->
     <?php
@@ -99,6 +96,19 @@
                             <?php endif; ?>
 
                             <td><?= $lc['commentaire'] ?></td>
+                            <td>
+                                <!-- Modifier Produit -->
+                                <form method="post" action="index.php">
+                                    <input type="hidden" name="action" value="modifierProdlc">
+                                    <button type="submit">Modifier</button>
+                                </form>
+
+                                <form method="post" action="index.php">
+                                    <input type="hidden" name="action" value="supprimerProdlc">
+                                    <input type="hidden" name="idProd" value="<?= $lc['id_produit'] ?>">
+                                    <button type="submit">Supprimer</button>
+                                </form>
+                            </td>
                         </tr>
                 <?php endforeach;
                 } ?>

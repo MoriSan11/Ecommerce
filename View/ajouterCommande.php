@@ -11,33 +11,31 @@
 
 
     <div>
-        <?php if (isset($id)): ?>
-            <form id="FormProduit" onsubmit="enrgProduit()">
-                <h1>Commande N <?= $id ?></h1>
 
-                <input type="hidden" name="action" value="">
-                Nom Produit: <input type="text" name="nom_produit" id="nomProd"> <br>
-                Prix d'Achat: <input type="number" name="prix_achat" id="prix_achat"> <br>
-                Prix de Vente: <input type="number" name="prix_vente" id="prix_vente"> <br>
-                Quantite: <input type="number" name="quantite" id="qtte"> <br>
-                Commentaire: <textarea name="comment" id="comment"></textarea>
+        <form id="FormProduit" onsubmit="enrgProduit(event)">
+            <h1>Nouvelle Commande</h1>
 
-                <button id="btn" type="submit">Ajouter Produit</button>
-            </form>
-            <form method="post" action="index.php" onsubmit="envoyerCommande()">
+            <input type="hidden" id="idProd" value="0">
+            Nom Produit: <input type="text" name="nom_produit" id="nomProd"> <br>
+            Prix d'Achat: <input type="number" name="prix_achat" id="prix_achat"> <br>
+            Prix de Vente: <input type="number" name="prix_vente" id="prix_vente"> <br>
+            Quantite: <input type="number" name="quantite" id="qtte"> <br>
+            Commentaire: <textarea name="comment" id="comment"></textarea> <br>
 
-                <input type="hidden" name="action" value="ajouterLigneCom">
+            <button id="btn" type="submit">Ajouter Produit</button>
+        </form>
+        <form method="post" action="index.php" onsubmit="envoyerCommande()">
 
-                <input type="hidden" name="id_commande" value="<?= $id ?>">
+            <input type="hidden" name="action" value="ajouterLigneCom">
 
-                <input type="hidden" name="produits" id="produitsJson">
+            <input type="hidden" name="produits" id="produitsJson">
 
-                <div id="listTemp"></div>
+            <div id="listTemp"></div>
 
-                <button type="submit">Clôturer commande</button>
+            <button type="submit" id="btnCom">Clôturer commande</button>
 
-            </form>
-        <?php endif; ?>
+        </form>
+
     </div>
 
 
@@ -46,6 +44,9 @@
 
     <script>
         produits = []
+        btnCom = document.getElementById("btnCom")
+
+        idProd = document.getElementById("idProd")
         nomProd = document.getElementById("nomProd")
         prix_achat = document.getElementById("prix_achat")
         prix_vente = document.getElementById("prix_vente")
@@ -54,9 +55,13 @@
 
         prodListTemp = document.getElementById("listTemp")
 
+
+        btnCom.style.display = "none"
+
         const enrgProduit = (e) => {
-            event.preventDefault();
+            e.preventDefault();
             const produit = {
+                "id": Number(idProd.value),
                 "nomProd": nomProd.value,
                 "prix_achat": prix_achat.value,
                 "prix_vente": prix_vente.value,
@@ -65,6 +70,8 @@
             }
 
             produits.push(produit)
+            
+
 
             prodListTemp.innerHTML = ""
             produits.forEach((p) => {
@@ -79,14 +86,25 @@
 
             })
 
+            btnCom.style.display = "Block"
+            
+
             nomProd.value = ""
             prix_achat.value = ""
             prix_vente.value = ""
             qtte.value = ""
             comment.value = ""
+
+            idProd.value = Number(idProd.value) + 1
+
+
         }
 
+
+
         const envoyerCommande = (e) => {
+            // console.log(idProd.value)
+
             document.getElementById("produitsJson").value = JSON.stringify(produits)
         }
     </script>

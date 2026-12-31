@@ -23,19 +23,19 @@ class LigneCommande
 
 
 
-    public function ajouterLigneCom($idCommande, $nom, $prixAchat, $prixVente, $quantite, $commentaire)
+    public function ajouterLigneCom($idCommande, $nom, $prixAchat, $prixVente, $quantite, $commentaire,$idProduit)
     {
         $prix_total = $prixAchat * $quantite;
 
         $benefice = ($prixVente - $prixAchat) * $quantite;
 
         $req = "INSERT INTO ligne_commande
-            (id_commande, nom_produit, prix_achat, prix_vente, quantite,prix_total,benefice,commentaire)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            (id_commande, nom_produit, prix_achat, prix_vente, quantite,prix_total,benefice,commentaire,id_produit)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stm = $this->pdo->prepare($req);
 
-        $stm->execute([$idCommande, $nom, $prixAchat, $prixVente, $quantite, $prix_total, $benefice, $commentaire]);
+        $stm->execute([$idCommande, $nom, $prixAchat, $prixVente, $quantite, $prix_total, $benefice, $commentaire, $idProduit]);
     }
 
 

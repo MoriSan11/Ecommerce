@@ -10,16 +10,15 @@ $dashboardController=new DashboardController();
 
 $action=$_POST["action"]?? '';
 $page=$_GET["page"]?? '';
+$idProduit=$_POST['idProd'] ?? '';
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
     switch($action){
-        case "ajouterCommande":
-            $commandeController->ajouter();
+        case "supprimerProdlc":
+            echo "methode supprimer marche bien avec id produit=".$idProduit;
             break;
 
-        case "formAjouter":
-            $commandeController->afficherFormAjouter();
-            break;
+        
 
         case "ajouterLigneCom":
             $lignecommandeController->ajouterLigneCom();
@@ -37,8 +36,12 @@ else{
         case "commandes":
             $lignecommandeController->afficher();
             break;
+
+        case "formAjouter":
+            $commandeController->afficherFormAjouter();
+            break;
         
-            default:
+        default:
             $dashboardController->afficherDashboard();
         
     }
